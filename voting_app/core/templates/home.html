@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}VOTING APP // GATEWAY{% endblock %} 
+
+{% block content %}
+
+<style>
+    .gateway-wrapper {
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start; /* Alignement à gauche pour le style brutaliste */
+    }
+
+    /* TITRE D'ENTRÉE */
+    .gate-title {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: clamp(3rem, 10vw, 8rem);
+        line-height: 0.85;
+        text-transform: uppercase;
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    .gate-subtitle {
+        font-family: 'Fira Code', monospace;
+        color: var(--neon-yellow);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 60px;
+        letter-spacing: 2px;
+    }
+
+    /* NAVIGATION PAR BLOCS D'ACTIONS */
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 1000px;
+    }
+
+    .gate-card {
+        background: #0a0a0a;
+        border: 1px solid #1a1a1a;
+        padding: 40px;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .gate-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background: var(--neon-yellow);
+        z-index: 0;
+        transition: all 0.3s;
+    }
+
+    .gate-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--neon-yellow);
+    }
+
+    .gate-card:hover::after {
+        height: 5px;
+    }
+
+    .card-label {
+        font-family: 'Fira Code', monospace;
+        font-size: 11px;
+        color: #444;
+        display: block;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card-text {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 20px;
+        color: white;
+        text-transform: uppercase;
+        position: relative;
+        z-index: 1;
+    }
+
+    .gate-card:hover .card-text {
+        color: var(--neon-yellow);
+    }
+
+    /* DÉTAIL DÉCO */
+    .status-bar {
+        margin-top: 80px;
+        font-family: 'Fira Code', monospace;
+        font-size: 12px;
+        color: #222;
+        text-transform: uppercase;
+    }
+</style>
+
+<div class="gateway-wrapper">
+    <div class="hero-text">
+        <h1 class="gate-title">SECURE<br>POLLING<br>UNIT_</h1>
+        <p class="gate-subtitle">> SYSTEM_STATUS: ONLINE // ENCRYPTION: ACTIVE</p>
+    </div>
+
+    <div class="action-grid">
+        <a href="/register/" class="gate-card">
+            <span class="card-label">01 // NEW_OPERATOR</span>
+            <span class="card-text">Créer un compte</span>
+        </a>
+
+        <a href="/login/" class="gate-card">
+            <span class="card-label">02 // AUTHENTICATION</span>
+            <span class="card-text">Se connecter</span>
+        </a>
+
+        <a href="/polls/" class="gate-card">
+            <span class="card-label">03 // EXPLORE_DATA</span>
+            <span class="card-text">Accéder aux sondages</span>
+        </a>
+    </div>
+
+    <div class="status-bar">
+        CONNECTED_AS: GUEST // LOCATION: {{ request.META.REMOTE_ADDR|default:"UNKNOWN" }} // V-OS v2.5
+    </div>
+</div>
+
+{% endblock %}

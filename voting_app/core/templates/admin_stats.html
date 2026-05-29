@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}V-OS // SYSTEM_ANALYTICS{% endblock %}
+
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    /* ENTÊTE ANALYTIQUE */
+    .stats-header {
+        margin-bottom: 50px;
+        border-bottom: 1px solid #1a1a1a;
+        padding-bottom: 20px;
+    }
+
+    .stats-header h2 {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 42px;
+        text-transform: uppercase;
+        color: white;
+        margin: 0;
+    }
+
+    .stats-header p {
+        font-family: 'Fira Code', monospace;
+        color: var(--neon-yellow);
+        font-size: 12px;
+    }
+
+    /* GRILLE D'ANALYSE */
+    .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+        gap: 30px;
+    }
+
+    .poll-stats-card {
+        background: #050505;
+        border: 1px solid #1a1a1a;
+        padding: 30px;
+        position: relative;
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .poll-stats-card:hover {
+        border-color: var(--neon-yellow);
+        box-shadow: 0 0 20px rgba(240, 255, 0, 0.1);
+    }
+
+    .poll-meta {
+        font-family: 'Fira Code', monospace;
+        font-size: 10px;
+        color: #444;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .poll-title {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 20px;
+        color: white;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        border-left: 4px solid var(--neon-yellow);
+        padding-left: 15px;
+    }
+
+    /* BARRES DE RÉSULTATS */
+    .result-row { margin-bottom: 20px; }
+    .result-info {
+        display: flex;
+        justify-content: space-between;
+        font-family: 'Outfit', sans-serif;
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 8px;
+    }
+
+    .result-label { color: #eee; font-weight: 600; }
+    .result-count { font-family: 'Fira Code', monospace; color: var(--neon-yellow); }
+
+    .progress-container {
+        height: 8px;
+        background: #111;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--neon-yellow);
+        box-shadow: 0 0 10px var(--neon-yellow);
+        transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .total-badge {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-family: 'Fira Code', monospace;
+        font-size: 11px;
+        background: #111;
+        padding: 5px 10px;
+        color: #666;
+        border: 1px solid #222;
+    }
+
+    .chart-container {
+        position: relative;
+        margin: 20px auto;
+        height: 220px;
+        width: 100%;
+    }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 40px;
+        color: #666;
+        text-decoration: none;
+        font-family: 'Fira Code', monospace;
+        font-size: 12px;
+        transition: 0.3s;
+    }
+
+    .btn-back:hover { color: var(--neon-yellow); }
+</style>
+
+<div class="stats-header">
+    <h2>System_Analytics</h2>
+    <p>> CORE_DATABASE_SYNC_STABLE // LIVE_DATA_FEED</p>
+</div>
+
+<div class="analytics-grid">
+    
+    <div class="poll-stats-card">
+        <div class="poll-meta">
+            <span>TYPE: USER_ENGAGEMENT</span>
+            <span>ID: GLOBAL_PARTICIPATION</span>
+        </div>
+        <h3 class="poll-title">Participation Globale</h3>
+        
+        <div class="chart-container">
+            <canvas id="participationChart"></canvas>
+        </div>
+
+        <div style="margin-top: 20px; font-family: 'Fira Code', monospace; font-size: 11px;">
+            <p style="color: var(--neon-yellow); margin: 5px 0;">> TOTAL_OPERATORS: {{ total_users|default:"0" }}</p>
+            <p style="color: #444; margin: 5px 0;">> DATA_INTEGRITY: 100%</p>
+        </div>
+    </div>
+
+    {% for item in stats %}
+    <div class="poll-stats-card">
+        <div class="poll-meta">
+            <span>ID: 0x{{ item.poll.id|slice:":8" }}</span>
+            <span>STATUS: ACTIVE</span>
+        </div>
+        
+        <div class="total-badge">
+            VOTES_SYNC: {{ item.total_votes }}
+        </div>
+
+        <h3 class="poll-title">{{ item.poll.titre }}</h3>
+
+        <div class="results-container">
+            {% for opt in item.options_data %}
+            <div class="result-row">
+                <div class="result-info">
+                    <span class="result-label">{{ opt.texte }}</span>
+                    <span class="result-count">{{ opt.pourcentage }}% ({{ opt.votes }})</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" style="width: {{ opt.pourcentage }}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="no-data">
+        [ NULL_DATA_DETECTED: NO_POLLS_TO_ANALYZE ]
+    </div>
+    {% endfor %}
+</div>
+
+<a href="/admin/polls/" class="btn-back">[ RETURN_TO_DASHBOARD ]</a>
+
+<div style="position: fixed; bottom: 20px; right: 20px; font-family: 'Fira Code'; font-size: 10px; color: #222; pointer-events: none; text-align: right;">
+    ANALYTICS_ENGINE: V.1.0.4<br>
+    REFRESH_RATE: REAL_TIME
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('participationChart').getContext('2d');
+        
+        // Utilisation des valeurs réelles envoyées par la vue Python
+        const voters = {{ total_voters|default:0 }};
+        const nonVoters = {{ total_non_voters|default:0 }};
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['VOTANTS', 'ABSTENTION'],
+                datasets: [{
+                    data: [voters, nonVoters],
+                    backgroundColor: ['#f0ff00', '#111111'],
+                    borderColor: '#1a1a1a',
+                    borderWidth: 2,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                cutout: '80%',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: {
+                            color: '#666666',
+                            font: { family: 'Fira Code', size: 10 },
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#050505',
+                        titleFont: { family: 'Fira Code' },
+                        bodyFont: { family: 'Fira Code' },
+                        borderColor: '#f0ff00',
+                        borderWidth: 1
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+{% endblock %}

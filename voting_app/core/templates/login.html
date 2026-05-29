@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}VOTING APP // AUTHENTICATION{% endblock %} 
+
+{% block content %}
+<style>
+    .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .auth-container {
+        width: 100%;
+        max-width: 450px;
+        background: var(--surface);
+        border: 1px solid #1a1a1a;
+        padding: 60px 40px;
+        position: relative;
+    }
+
+    /* Indicateur de statut en haut à droite */
+    .auth-container::before {
+        content: "STATUS: WAITING_FOR_CREDENTIALS";
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: #111;
+        color: #444;
+        font-family: 'Fira Code', monospace;
+        font-size: 9px;
+        padding: 5px 15px;
+        letter-spacing: 1px;
+    }
+
+    .auth-header {
+        margin-bottom: 40px;
+    }
+
+    .auth-header h3 {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 32px;
+        text-transform: uppercase;
+        color: white;
+        margin: 0;
+        letter-spacing: -1px;
+    }
+
+    .auth-header p {
+        font-family: 'Fira Code', monospace;
+        color: var(--neon-yellow);
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    /* Formulaire Style Console */
+    .v-field {
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .v-label {
+        display: block;
+        font-family: 'Fira Code', monospace;
+        font-size: 11px;
+        color: #555;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        transition: 0.3s;
+    }
+
+    .v-control {
+        background: #000 !important;
+        border: none !important;
+        border-bottom: 2px solid #222 !important;
+        border-radius: 0 !important;
+        color: white !important;
+        padding: 12px 0 !important;
+        font-family: 'Outfit', sans-serif;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    .v-control:focus {
+        outline: none !important;
+        border-bottom-color: var(--neon-yellow) !important;
+        box-shadow: none !important;
+    }
+
+    .v-field:focus-within .v-label {
+        color: var(--neon-yellow);
+    }
+
+    /* Actions */
+    .auth-footer {
+        margin-top: 40px;
+    }
+
+    .btn-auth-execute {
+        background: white;
+        color: black;
+        border: none;
+        padding: 18px;
+        width: 100%;
+        font-family: 'Archivo Black', sans-serif;
+        text-transform: uppercase;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-auth-execute:hover {
+        background: var(--neon-yellow);
+        letter-spacing: 3px;
+        transform: translateY(-3px);
+    }
+
+    .auth-meta-links {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+    }
+
+    .auth-meta-links a {
+        font-family: 'Fira Code', monospace;
+        font-size: 11px;
+        color: #444;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .auth-meta-links a:hover {
+        color: white;
+    }
+
+    /* Décoration latérale */
+    .scan-line {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent, var(--neon-yellow), transparent);
+        opacity: 0.5;
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-container">
+        <div class="scan-line"></div>
+        
+        <div class="auth-header">
+            <h3>Login_</h3>
+            <p>> IDENTIFICATION_REQUIRED</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="v-field">
+                <label class="v-label">Identification_ID</label>
+                <input type="text" name="identifier" class="v-control" 
+                       placeholder="Username or Email" required 
+                       value="{{ request.POST.identifier|default:'' }}">
+            </div>
+
+            <div class="v-field">
+                <label class="v-label">Security_Key</label>
+                <input type="password" name="password" class="v-control" 
+                       placeholder="••••••••" required>
+            </div>
+
+            <div class="auth-footer">
+                <button type="submit" class="btn-auth-execute">Execute_Login</button>
+            </div>
+        </form>
+
+        <div class="auth-meta-links">
+            <a href="/forgot-password/">[ Forgot_Password? ]</a>
+            <a href="/register/">[ New_Account ]</a>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

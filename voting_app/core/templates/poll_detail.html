@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}VOTING APP// INPUT_NODE_{{ poll.id }}{% endblock %} 
+
+{% block content %}
+
+<style>
+    .node-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .node-card {
+        background: var(--surface);
+        width: 100%;
+        max-width: 750px;
+        border: 1px solid #1a1a1a;
+        padding: 60px;
+        position: relative;
+    }
+
+    /* En-tête technique */
+    .node-header {
+        margin-bottom: 40px;
+        border-bottom: 1px solid #222;
+        padding-bottom: 30px;
+    }
+
+    .node-id {
+        font-family: 'Fira Code', monospace;
+        font-size: 12px;
+        color: var(--neon-yellow);
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .node-title {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 40px;
+        text-transform: uppercase;
+        color: white;
+        line-height: 1;
+        margin-bottom: 15px;
+    }
+
+    .node-desc {
+        color: #666;
+        font-size: 15px;
+        line-height: 1.6;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    /* Options de vote Brutalistes */
+    .decision-matrix {
+        margin: 40px 0;
+    }
+
+    .matrix-option {
+        display: flex;
+        align-items: center;
+        padding: 20px 25px;
+        background: #000;
+        border: 1px solid #222;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        position: relative;
+    }
+
+    .matrix-option:hover {
+        border-color: var(--neon-yellow);
+        padding-left: 40px;
+    }
+
+    /* Radio invisible mais fonctionnel */
+    .matrix-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .custom-check {
+        width: 12px;
+        height: 12px;
+        border: 2px solid #444;
+        margin-right: 20px;
+        transition: 0.2s;
+    }
+
+    .matrix-option input[type="radio"]:checked + .custom-check {
+        background: var(--neon-yellow);
+        border-color: var(--neon-yellow);
+        box-shadow: 0 0 10px var(--neon-yellow);
+    }
+
+    .matrix-option input[type="radio"]:checked ~ .option-text {
+        color: var(--neon-yellow);
+        font-weight: 900;
+    }
+
+    .option-text {
+        font-family: 'Fira Code', monospace;
+        font-size: 14px;
+        color: #888;
+        text-transform: uppercase;
+    }
+
+    /* Bouton d'injection */
+    .btn-submit-data {
+        background: white;
+        color: black;
+        border: none;
+        padding: 20px;
+        width: 100%;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 16px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    .btn-submit-data:hover {
+        background: var(--neon-yellow);
+        transform: skew(-5deg);
+        letter-spacing: 5px;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 30px;
+        font-family: 'Fira Code', monospace;
+        color: #333;
+        text-decoration: none;
+        font-size: 12px;
+    }
+
+    .back-link:hover {
+        color: white;
+    }
+</style>
+
+<div class="node-wrapper">
+    <div class="node-card">
+        
+        <div class="node-header">
+            <span class="node-id">NODE_STREAM // 0x{{ poll.id }}FF</span>
+            <h2 class="node-title">{{ poll.titre }}</h2>
+            <p class="node-desc">{{ poll.description }}</p>
+        </div>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <div style="font-family: 'Fira Code'; font-size: 11px; color: #444; margin-bottom: 20px;">
+                > SELECT_SINGLE_PARAMETER_FOR_INJECTION
+            </div>
+
+            <div class="decision-matrix">
+                {% for option in options %}
+                <label class="matrix-option">
+                    <input type="radio" name="option" value="{{ option.id }}" required>
+                    <div class="custom-check"></div>
+                    <span class="option-text">{{ option.texte }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn-submit-data">
+                COMMIT_VOTE_TO_CORE
+            </button>
+        </form>
+
+        <a href="/polls/" class="back-link">
+            [ ABORT_AND_RETURN ]
+        </a>
+
+    </div>
+</div>
+
+<div style="position: fixed; bottom: 20px; right: 20px; font-family: 'Fira Code'; font-size: 10px; color: #111;">
+    ENCRYPTION_LAYER: RSA_4096<br>
+    SIGNAL_STRENGTH: OPTIMAL
+</div>
+
+{% endblock %}

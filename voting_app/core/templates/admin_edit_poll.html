@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}VOTING APP // {{ poll.id }}{% endblock %} 
+
+{% block content %}
+
+<style>
+    /* LAYOUT RADICAL : DEUX COLONNES ASYMÉTRIQUES */
+    .edit-grid {
+        display: grid;
+        grid-template-columns: 1fr 450px;
+        gap: 50px;
+        margin-top: 20px;
+    }
+
+    /* PANNEAU DE GAUCHE : MÉTADONNÉES */
+    .core-settings {
+        background: var(--dark-gray);
+        padding: 40px;
+        border-left: 10px solid var(--electric-yellow);
+    }
+
+    .edit-title-main {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 24px;
+        color: white;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .form-label {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 12px !important;
+        color: var(--electric-yellow);
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .v-input-edit {
+        background: rgba(255,255,255,0.05) !important;
+        border: 1px solid #333 !important;
+        border-radius: 0 !important;
+        color: white !important;
+        padding: 15px !important;
+        font-family: 'Outfit', sans-serif;
+        margin-bottom: 25px;
+    }
+
+    .v-input-edit:focus {
+        border-color: var(--electric-yellow) !important;
+        background: transparent !important;
+        outline: none;
+    }
+
+    /* PANNEAU DE DROITE : MODULES D'OPTIONS */
+    .options-module {
+        background: #000;
+        border: 2px solid white;
+        padding: 30px;
+        position: relative;
+    }
+
+    .options-module h4 {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 14px;
+        color: black;
+        background: white;
+        display: inline-block;
+        padding: 5px 15px;
+        margin-bottom: 25px;
+        position: absolute;
+        top: -15px;
+        left: 20px;
+    }
+
+    .opt-item {
+        background: var(--dark-gray);
+        border: 1px solid #222;
+        padding: 15px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+    }
+
+    .vote-count {
+        font-family: 'Archivo Black', sans-serif;
+        color: var(--electric-yellow);
+        font-size: 12px;
+        border: 1px solid var(--electric-yellow);
+        padding: 2px 8px;
+    }
+
+    /* BOUTONS D'ACTION */
+    .btn-save-system {
+        background: var(--electric-yellow);
+        color: yellow;  
+        border: none;
+        padding: 18px;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 16px;
+        width: 100%;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-save-system:hover {
+        letter-spacing: 2px;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-add-mini {
+        background: white;
+        color: black;
+        border: none;
+        font-weight: 900;
+        padding: 10px 20px;
+        text-transform: uppercase;
+        font-size: 11px;
+    }
+
+    .return-link {
+        color: #444;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+    .return-link:hover { color: white; }
+</style>
+
+<div class="edit-grid">
+    
+    <div class="core-settings">
+        <div class="edit-title-main">
+            <span>_MODIFICATION_UNIT</span>
+            <a href="/admin/polls/" class="return-link">EXIT_WITHOUT_SAVE</a>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <label class="form-label">HEADER_TITLE</label>
+            <input type="text" class="form-control v-input-edit" name="titre" value="{{ poll.titre }}" required>
+
+            <label class="form-label">CORE_DESCRIPTION</label>
+            <textarea class="form-control v-input-edit" name="description" rows="5">{{ poll.description }}</textarea>
+
+            <button class="btn-save-system">ÉCRASER_LES_DONNÉES</button>
+        </form>
+    </div>
+
+    <div class="options-module">
+        <h4>DATA_OPTIONS</h4>
+        
+        <div style="max-height: 400px; overflow-y: auto; margin-bottom: 20px; padding-right: 5px;">
+            {% for opt in options %}
+            <div class="opt-item">
+                <span>{{ opt.texte }}</span>
+                <span class="vote-count">{{ opt.nombre_votes }} VTS</span>
+            </div>
+            {% empty %}
+            <p style="color: #444; font-size: 12px;">Aucun module d'option détecté.</p>
+            {% endfor %}
+        </div>
+
+        <form action="/admin/poll/{{ poll.id }}/add-option/" method="POST" style="border-top: 1px solid #222; padding-top: 20px;">
+            {% csrf_token %}
+            <label class="form-label">ADD_NEW_ENTRY</label>
+            <div class="d-flex gap-2">
+                <input type="text" name="texte" class="form-control v-input-edit" style="margin-bottom:0;" placeholder="Nouvelle valeur..." required>
+                <button class="btn-add-mini">ADD</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

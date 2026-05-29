@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}VOTING APP // HUB{% endblock %}
+
+{% block content %}
+
+<style>
+    /* HEADER BRUTALISTE */
+    .admin-hero {
+        margin-bottom: 60px;
+        padding-top: 20px;
+    }
+
+    .admin-hero h2 {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 5rem;
+        line-height: 0.8;
+        color: white;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .admin-hero p {
+        font-family: 'Outfit', sans-serif;
+        color: var(--electric-yellow);
+        font-weight: 900;
+        letter-spacing: 5px;
+        margin-top: 15px;
+    }
+
+    /* ACTION PRINCIPALE : FLOTTANTE À DROITE */
+    .create-zone {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 40px;
+    }
+
+    .btn-create-core {
+        background: white;
+        color: black;
+        padding: 20px 40px;
+        font-family: 'Archivo Black', sans-serif;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+        border: 4px solid white;
+    }
+
+    .btn-create-core:hover {
+        background: var(--electric-yellow);
+        border-color: var(--electric-yellow);
+        transform: translate(-5px, -5px);
+        box-shadow: 10px 10px 0px white;
+    }
+
+    /* LISTE DES SONDAGES (STYLISÉE EN LAMES) */
+    .poll-slab {
+        background: var(--dark-gray);
+        margin-bottom: 20px;
+        padding: 30px;
+        border-left: 0px solid var(--electric-yellow);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 30px;
+        transition: 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        align-items: center;
+    }
+
+    .poll-slab:hover {
+        border-left-width: 20px;
+        background: #151515;
+        transform: translateX(10px);
+    }
+
+    .slab-info h3 {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 28px;
+        color: white;
+        margin: 0 0 10px 0;
+        text-transform: uppercase;
+    }
+
+    .slab-meta {
+        font-family: 'Fira Code', monospace;
+        font-size: 12px;
+        color: #444;
+        display: flex;
+        gap: 20px;
+    }
+
+    .status-indicator {
+        font-weight: 900;
+        padding: 2px 8px;
+    }
+
+    .status-open { color: var(--electric-yellow); border: 1px solid var(--electric-yellow); }
+    .status-closed { color: #ff4646; border: 1px solid #ff4646; }
+
+    /* ACTIONS EN LIGNE */
+    .slab-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .a-btn {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 18px;
+        background: #222;
+        color: white;
+        transition: 0.2s;
+        border: 1px solid #333;
+    }
+
+    .a-btn:hover {
+        background: white;
+        color: black;
+    }
+
+    .a-btn-delete:hover {
+        background: #ff4646;
+        border-color: #ff4646;
+    }
+
+    .a-btn-toggle:hover {
+        background: var(--electric-yellow);
+        border-color: var(--electric-yellow);
+        color: black;
+    }
+
+    /* ÉTAT VIDE */
+    .empty-state {
+        border: 2px dashed #222;
+        padding: 100px;
+        text-align: center;
+        color: #444;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+</style>
+
+<div class="admin-hero">
+    <h2>COMMAND<br>CENTER</h2>
+    <p>OBJECT_MANAGEMENT_STATION</p>
+</div>
+
+<div class="create-zone">
+    <a href="/admin/poll/create/" class="btn-create-core">
+        [+] creer un nouveau vote 
+    </a>
+</div>
+
+<div class="polls-list-v">
+    {% for p in polls %}
+    <div class="poll-slab">
+        <div class="slab-info">
+            <h3>{{ p.titre }}</h3>
+            <div class="slab-meta">
+                <span class="status-indicator {% if p.statut == 'ouvert' %}status-open{% else %}status-closed{% endif %}">
+                    {{ p.statut|upper }}
+                </span>
+                <span>ID: {{ p.id }}</span>
+                <span>DATA: {{ p.date_creation|date:"d.m.y // H:i" }}</span>
+            </div>
+        </div>
+
+        <div class="slab-actions">
+            <a href="/admin/poll/{{ p.id }}/edit/" class="a-btn" title="EDIT">
+                modifier
+            </a>
+
+            <a href="/admin/poll/{{ p.id }}/stats/" class="a-btn" title="STATS">
+                voir statistique
+            </a>
+
+            
+
+            <a href="/admin/poll/{{ p.id }}/delete/" 
+               class="a-btn a-btn-delete" 
+               onclick="return confirm('CONFIRM_DELETION?');" 
+               title="DELETE">
+                supprimer
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        il n'a pas de polls encore 
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 100px; opacity: 0.1;">
+    <h3 style="font-family: 'Archivo Black', sans-serif; font-size: 8rem; margin: 0;">ADMIN</h3>
+</div>
+
+{% endblock %}

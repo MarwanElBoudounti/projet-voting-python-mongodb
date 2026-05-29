@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .success-wrapper {
+        min-height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1000px;
+    }
+
+    .success-node {
+        background: var(--surface);
+        width: 100%;
+        max-width: 600px;
+        padding: 60px;
+        border: 1px solid var(--neon-yellow);
+        position: relative;
+        text-align: center;
+        /* Petite animation d'entrée */
+        animation: slideUp 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Icône de scan technique */
+    .status-check {
+        width: 80px;
+        height: 80px;
+        border: 2px solid var(--neon-yellow);
+        margin: 0 auto 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .status-check::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: var(--neon-yellow);
+        top: 0;
+        left: 0;
+        box-shadow: 0 0 15px var(--neon-yellow);
+        animation: scan 2s infinite ease-in-out;
+    }
+
+    @keyframes scan {
+        0%, 100% { top: 0%; }
+        50% { top: 100%; }
+    }
+
+    .success-title {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 32px;
+        text-transform: uppercase;
+        color: white;
+        margin-bottom: 15px;
+        letter-spacing: -1px;
+    }
+
+    .success-meta {
+        font-family: 'Fira Code', monospace;
+        color: var(--neon-yellow);
+        font-size: 13px;
+        margin-bottom: 40px;
+    }
+
+    /* Actions Grid */
+    .actions-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .btn-v-core {
+        padding: 18px;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 12px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-primary-v {
+        background: white;
+        color: black;
+    }
+
+    .btn-primary-v:hover {
+        background: var(--neon-yellow);
+        letter-spacing: 2px;
+    }
+
+    .btn-outline-v {
+        background: transparent;
+        border: 1px solid #222;
+        color: #666;
+    }
+
+    .btn-outline-v:hover {
+        border-color: white;
+        color: white;
+    }
+
+    /* Décoration de logs */
+    .log-footer {
+        margin-top: 40px;
+        font-family: 'Fira Code', monospace;
+        font-size: 10px;
+        color: #222;
+        border-top: 1px solid #111;
+        padding-top: 20px;
+        text-align: left;
+    }
+</style>
+
+<div class="success-wrapper">
+    <div class="success-node">
+        
+        <div class="status-check">
+            <span style="color: white; font-family: 'Archivo Black'; font-size: 30px;">OK</span>
+        </div>
+
+        <h2 class="success-title">DATA_COMMIT_SUCCESS</h2>
+        
+        <p class="success-meta">
+            > TRANSACTION_ID: #VOT_{{ poll_id }}_{% now "u" %}<br>
+            > STATUS: ENCRYPTED_AND_SAVED
+        </p>
+
+        <p style="color: #888; font-size: 15px; font-family: 'Outfit';">
+            Merci d'avoir participé. Vos données ont été injectées avec succès dans le noyau de calcul.
+        </p>
+
+        <div class="actions-grid">
+            <a href="/poll/{{ poll_id }}/results/" class="btn-v-core btn-primary-v">
+                View_Analytics
+            </a>
+
+            <a href="/polls/" class="btn-v-core btn-outline-v">
+                Return_to_Hub
+            </a>
+        </div>
+
+        <div class="log-footer">
+            SIGNAL: STABLE<br>
+            LATENCY: 14ms<br>
+            SECURITY_KEY: VALIDATED
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

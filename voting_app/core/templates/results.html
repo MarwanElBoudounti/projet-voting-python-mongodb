@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}VOTING APP // ANALYTICS_{{ poll.id }}{% endblock %} 
+
+{% block content %}
+
+<style>
+    .analytics-wrapper {
+        max-width: 850px;
+        margin: 60px auto;
+        background: var(--surface);
+        border: 1px solid #1a1a1a;
+        padding: 50px;
+        position: relative;
+    }
+
+    /* En-tête technique */
+    .analytics-header {
+        margin-bottom: 40px;
+        border-bottom: 1px solid #222;
+        padding-bottom: 20px;
+    }
+
+    .analytics-title {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 32px;
+        text-transform: uppercase;
+        color: white;
+        margin: 0;
+    }
+
+    .analytics-status {
+        font-family: 'Fira Code', monospace;
+        font-size: 11px;
+        color: var(--neon-yellow);
+        margin-top: 10px;
+        display: block;
+    }
+
+    /* Grille de données */
+    .data-row {
+        margin-bottom: 35px;
+    }
+
+    .data-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 10px;
+        font-family: 'Fira Code', monospace;
+    }
+
+    .option-name {
+        font-size: 14px;
+        color: #eee;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .option-stats {
+        font-size: 12px;
+        color: #555;
+    }
+
+    .option-stats span {
+        color: var(--neon-yellow);
+        font-weight: 900;
+    }
+
+    /* Barres de progression V-CORE */
+    .v-progress-bg {
+        height: 6px;
+        background: #111;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .v-progress-fill {
+        height: 100%;
+        background: var(--neon-yellow);
+        box-shadow: 0 0 15px var(--neon-yellow);
+        transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    /* Total global */
+    .total-counter {
+        margin-top: 50px;
+        padding: 20px;
+        background: #000;
+        border: 1px solid #1a1a1a;
+        text-align: center;
+        font-family: 'Fira Code', monospace;
+        font-size: 12px;
+        color: #444;
+    }
+
+    .total-counter strong {
+        color: white;
+        font-size: 18px;
+    }
+
+    /* Bouton retour */
+    .btn-return {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 15px 30px;
+        background: transparent;
+        border: 1px solid #333;
+        color: #666;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 12px;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-return:hover {
+        border-color: white;
+        color: white;
+        background: #0a0a0a;
+    }
+
+</style>
+
+<div class="analytics-wrapper">
+    <div class="analytics-header">
+        <h2 class="analytics-title">Analytics_Stream</h2>
+        <span class="analytics-status">> DATA_RECOVERY: {{ poll.titre|upper }} // STATUS: FINALIZED</span>
+    </div>
+
+    {% if total > 0 %}
+        <div class="analytics-body">
+            {% for r in results %}
+            <div class="data-row">
+                <div class="data-info">
+                    <span class="option-name">{{ r.text }}</span>
+                    <span class="option-stats">
+                        VOL_DATA: <span>{{ r.votes }}</span> // SHARE: <span>{{ r.percentage }}%</span>
+                    </span>
+                </div>
+                <div class="v-progress-bg">
+                    <div class="v-progress-fill" style="width: {{ r.percentage }}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="total-counter">
+            TOTAL_INJECTED_SAMPLES: <strong>{{ total }}</strong>
+        </div>
+    {% else %}
+        <div style="padding: 60px; text-align: center; font-family: 'Fira Code'; color: #ff4646; border: 1px dashed #222;">
+            [ ERROR: NO_DATA_STREAM_FOUND_FOR_THIS_NODE ]
+        </div>
+    {% endif %}
+
+    <div style="text-align: center;">
+        <a href="/dashboard/" class="btn-return">
+            < Close_Session
+        </a>
+    </div>
+</div>
+
+<div style="margin-top: 30px; text-align: center; opacity: 0.3; font-family: 'Fira Code'; font-size: 10px;">
+    VISUALIZATION_ENGINE: V-CORE_v2.5 // REFRESH_RATE: 0ms
+</div>
+
+{% endblock %}

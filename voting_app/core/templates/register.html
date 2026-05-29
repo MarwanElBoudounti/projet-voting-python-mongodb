@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}VOTING APP // REGISTER_NEW_OPERATOR{% endblock %} 
+
+{% block content %}
+
+<style>
+    .reg-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 75vh;
+    }
+
+    .reg-container {
+        width: 100%;
+        max-width: 500px;
+        background: var(--surface);
+        border: 1px solid #1a1a1a;
+        padding: 50px;
+        position: relative;
+    }
+
+    /* Décoration d'angle technique */
+    .reg-container::after {
+        content: "";
+        position: absolute;
+        top: -1px;
+        right: -1px;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(225deg, var(--neon-yellow) 10%, transparent 10%);
+    }
+
+    .reg-header {
+        margin-bottom: 40px;
+    }
+
+    .reg-header h3 {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 28px;
+        text-transform: uppercase;
+        color: white;
+        margin: 0;
+    }
+
+    .reg-header p {
+        font-family: 'Fira Code', monospace;
+        color: #444;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .v-field {
+        margin-bottom: 25px;
+    }
+
+    .v-label {
+        display: block;
+        font-family: 'Fira Code', monospace;
+        font-size: 10px;
+        color: var(--neon-yellow);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .v-input, .v-select {
+        background: #000 !important;
+        border: 1px solid #222 !important;
+        border-radius: 0 !important;
+        color: white !important;
+        padding: 12px 15px !important;
+        font-family: 'Outfit', sans-serif;
+        width: 100%;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .v-input:focus, .v-select:focus {
+        border-color: var(--neon-yellow) !important;
+        box-shadow: 0 0 15px rgba(240, 255, 0, 0.1) !important;
+        outline: none;
+    }
+
+    .v-select option {
+        background: #0a0a0a;
+        color: white;
+    }
+
+    .btn-initialize {
+        background: white;
+        color: black;
+        border: none;
+        padding: 18px;
+        width: 100%;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 14px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    .btn-initialize:hover {
+        background: var(--neon-yellow);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .reg-footer {
+        margin-top: 30px;
+        text-align: center;
+        border-top: 1px solid #1a1a1a;
+        padding-top: 20px;
+    }
+
+    .reg-footer a {
+        font-family: 'Fira Code', monospace;
+        font-size: 11px;
+        color: #555;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .reg-footer a:hover {
+        color: white;
+    }
+</style>
+
+<div class="reg-wrapper">
+    <div class="reg-container">
+        
+        <div class="reg-header">
+            <h3>Init_Operator</h3>
+            <p>> CREATE_NEW_ACCESS_CREDENTIALS</p>
+        </div>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <div class="v-field">
+                <label class="v-label">Username_Identifier</label>
+                <input type="text" name="username" class="v-input" placeholder="e.g. Neo_99" required>
+            </div>
+
+            <div class="v-field">
+                <label class="v-label">Email_Address</label>
+                <input type="email" name="email" class="v-input" placeholder="operator@vcore.sys" required>
+            </div>
+
+            <div class="v-field">
+                <label class="v-label">Security_Passphrase</label>
+                <input type="password" name="password" class="v-input" placeholder="••••••••" required>
+            </div>
+
+            <div class="v-field">
+                <label class="v-label">System_Access_Level</label>
+                <select name="role" class="v-select" required>
+                    <option value="" disabled selected>-- SELECT_LEVEL --</option>
+                    <option value="UTILISATEUR">Standard_Operator</option>
+                    <option value="ADMIN">System_Administrator</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-initialize">
+                Initialize_Account
+            </button>
+        </form>
+
+        <div class="reg-footer">
+            <a href="/login/">[ ALREADY_HAVE_ACCESS? LOGIN_HERE ]</a>
+        </div>
+
+    </div>
+</div>
+
+<div style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); font-family: 'Fira Code'; font-size: 9px; color: #222; text-align: center; width: 100%;">
+    NOTICE: BY INITIALIZING, YOU AGREE TO DATA_HANDLING_PROTOCOLS_V.2.0<br>
+    SYSTEM_TIME: {% now "Y-m-d H:i:s" %}
+</div>
+
+{% endblock %}

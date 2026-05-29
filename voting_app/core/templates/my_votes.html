@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}VOTING APP // USER_ARCHIVES{% endblock %} 
+
+{% block content %}
+<style>
+    .archive-header {
+        margin-bottom: 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1px solid #1a1a1a;
+        padding-bottom: 20px;
+    }
+
+    .archive-header h2 {
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 42px;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    /* LISTE DES LOGS */
+    .log-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .log-entry {
+        background: var(--surface);
+        border: 1px solid #1a1a1a;
+        padding: 25px 35px;
+        display: grid;
+        grid-template-columns: 1fr auto auto auto;
+        gap: 40px;
+        align-items: center;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    .log-entry:hover {
+        background: #050505;
+        border-color: var(--neon-yellow);
+        transform: scale(1.01);
+    }
+
+    /* DÉTAILS DU LOG */
+    .log-poll-info .label {
+        display: block;
+        font-family: 'Fira Code', monospace;
+        font-size: 10px;
+        color: #444;
+        text-transform: uppercase;
+    }
+
+    .log-poll-info .title {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        color: white;
+    }
+
+    .log-selection .badge-v {
+        background: white;
+        color: black;
+        padding: 5px 12px;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+
+    .log-date {
+        font-family: 'Fira Code', monospace;
+        font-size: 13px;
+        color: #666;
+    }
+
+    /* BOUTON ACTION */
+    .btn-view-stats {
+        border: 1px solid white;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: 11px;
+        text-transform: uppercase;
+        transition: 0.2s;
+    }
+
+    .btn-view-stats:hover {
+        background: white;
+        color: black;
+    }
+
+    /* ÉTAT VIDE */
+    .empty-logs {
+        padding: 100px;
+        text-align: center;
+        border: 1px dashed #222;
+        font-family: 'Fira Code', monospace;
+        color: #444;
+    }
+
+    .return-footer {
+        margin-top: 60px;
+        text-align: center;
+    }
+
+    .link-back {
+        color: var(--neon-yellow);
+        text-decoration: none;
+        font-family: 'Fira Code', monospace;
+        font-weight: 700;
+        font-size: 13px;
+    }
+</style>
+
+<div class="archive-header">
+    <div>
+        <h2>Archives_</h2>
+        <p style="font-family: 'Fira Code'; color: #444; margin: 0;">> USR_VOTING_HISTORY_ENCRYPTED</p>
+    </div>
+    <div style="font-family: 'Fira Code'; font-size: 12px; color: var(--neon-yellow);">
+        TOTAL_RECORDS: {{ votes|length|stringformat:"02d" }}
+    </div>
+</div>
+
+{% if votes %}
+    <div class="log-container">
+        {% for v in votes %}
+        <div class="log-entry">
+            <div class="log-poll-info">
+                <span class="label">Poll_ID: #{{ v.sondage_id }}</span>
+                <span class="title">{{ v.poll_titre }}</span>
+            </div>
+
+            <div class="log-selection">
+                <span class="badge-v">{{ v.option_text }}</span>
+            </div>
+
+            <div class="log-date">
+                [{{ v.date_vote|date:"d.m.Y // H:i" }}]
+            </div>
+
+            <div>
+                <a href="/poll/{{ v.sondage_id }}/results/" class="btn-view-stats">
+                    Analytics
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-logs">
+        [ NULL_RECORDS_FOUND_IN_USER_DATABASE ]
+    </div>
+{% endif %}
+
+<div class="return-footer">
+    <a href="/dashboard/" class="link-back">
+        < RETURN_TO_SYSTEM_HUB
+    </a>
+</div>
+
+<div style="margin-top: 40px; opacity: 0.1; font-family: 'Fira Code'; font-size: 10px; text-align: center;">
+    DATA_INTEGRITY_VERIFIED // NO_TAMPERING_DETECTED
+</div>
+
+{% endblock %}
